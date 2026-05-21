@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>K-뷰티 바이럴 심층 분석</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    body { margin: 0; }
+    button { font: inherit; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="text/babel">
+
+const { useState } = React;
+
+const makeIcon = (symbol) => ({ className = "" }) => (
+  <span className={`inline-flex items-center justify-center ${className}`} aria-hidden="true">{symbol}</span>
+);
+
+const BookOpen = makeIcon('📘');
+const TrendingUp = makeIcon('📈');
+const Search = makeIcon('🔎');
+const MessageCircle = makeIcon('💬');
+const Instagram = makeIcon('◎');
+const Hash = makeIcon('#');
+const ShoppingBag = makeIcon('🛍️');
+const CheckCircle2 = makeIcon('✓');
+const AlertCircle = makeIcon('!');
+const ChevronRight = makeIcon('›');
+const BarChart3 = makeIcon('▦');
+const Lightbulb = makeIcon('💡');
+
+
+// --- 원문 데이터 (요약 없이 그대로 포함) ---
+const viralData = {
+  intro: {
+    title: "8개 브랜드 바이럴 심층 분석",
+    subtitle: "Google Trends · TikTok · Reddit · Instagram · Threads\n왜 트렌드가 됐는가 — 성장 원인부터 바이럴 구조까지 완전 해부",
+    section1Title: "플랫폼별 K-뷰티 바이럴 구조 이해",
+    section1Desc: "이 8개 브랜드를 분석하기 전에, 각 플랫폼이 K-뷰티 바이럴에서 어떤 역할을 하는지 먼저 이해해야 한다.",
+    platforms: [
+      { name: "Google Trends", role: "검색 급등이 먼저 나타남 — 바이럴의 결과이자 지표. Dr.Althea 345 크림은 5,000% 이상 급등." },
+      { name: "TikTok", role: "최초 폭발의 진원지. 전 세계 16억 MAU. '발견→구매' 순환이 가장 빠름. #kbeauty 누적 수백억 뷰." },
+      { name: "Reddit", role: "신뢰 검증 채널. r/SkincareAddiction, r/AsianBeauty에서 '진짜 후기'가 검증됨. DAU 1억+." },
+      { name: "Instagram", role: "비주얼 브랜딩과 인플루언서 피드. 루틴 콘텐츠, 성분 카드, 전후 사진 중심." },
+      { name: "Threads", role: "업계 관계자 인사이트 허브. 브랜드 대표 직접 소통, B2B 딜 탐색 채널로 급부상." }
+    ],
+    mechanism: "TikTok에서 발견 → Reddit에서 검증 → Instagram에서 확산 → Google Trends에서 폭발 → 오프라인 리테일 입점"
+  },
+  brands: [
+    {
+      id: "torriden",
+      name: "01 · 토리든 (Torriden)",
+      subtitle: "Dive-In 세럼 — '3초 세럼'이 세계를 적신 방법",
+      stats: [
+        { label: "2024년 매출", value: "약 1,900억원 (전년比 176.3% 성장 — 화장품 업계 성장률 1위)" },
+        { label: "누적 판매", value: "다이브인 세럼 누적 1,361만 병 (3년)" },
+        { label: "글로벌 진출", value: "40여개국 / 미국 세포라 400개 매장 입점 / 쇼피 싱가포르 392% 주문 급증" },
+        { label: "Hwahae 순위", value: "출시 후 한국 뷰티앱 화해 세럼 카테고리 1위 → 수년간 유지" },
+        { label: "TikTok 해시태그", value: "#torriden 관련 수천만 뷰. #torridendivein 개별 영상 수만 좋아요" }
+      ],
+      analysis: [
+        {
+          title: "▸ 1단계: 성분의 '교육적 재발견'이 핵심이었다",
+          content: "2019년 당시 히알루론산은 흔한 성분이었다. 토리든이 한 건 단 하나 — '저분자 히알루론산'이라는 개념을 만들어낸 것이다. '크기가 작아야 피부 깊이 들어간다'는 스토리는 영상 30초 안에 설명 가능하고, 시청자가 '그래서 다른 HA가 안 됐구나'라고 이해하는 순간 구매 욕구가 폭발한다. 팬데믹 시기 마스크 착용으로 피부 장벽 손상이 급증하면서 수분 케어 수요가 폭발적으로 늘었고, 이 타이밍과 정확히 맞아떨어졌다."
+        },
+        {
+          title: "▸ 2단계: Hwahae(화해) 앱 → 국내 검증 → 해외 공유 경로",
+          content: "화해 앱 안전성 점수와 성분 분석이 K-뷰티 전문 해외 유튜버들에게 '한국에서 1위'라는 신뢰 표식이 됨\n'화해 1위 = 한국인들이 검증한 제품'이라는 논리가 Reddit r/AsianBeauty에서 수십 개 스레드에 언급\n해외 유저들이 Hwahae를 직접 번역해서 성분 분석을 공유하는 독특한 크로스플랫폼 현상 발생"
+        },
+        {
+          title: "▸ 3단계: 'PR 폭격' → 영미권 영상 창작자 동시 다발 리뷰",
+          content: "토리든이 영미권 인플루언서에게 PR 제품을 집중 발송 → 동시다발적으로 리뷰 영상이 올라옴\n'3-Second Serum'이라는 마케팅 네이밍이 TikTok 후크로 완벽하게 작동 ('3초 만에 흡수된다')\n피부과 전공의/더마톨로지스트 크리에이터들이 '성분이 진짜'라고 검증 → 신뢰도 폭발\nr/SkincareAddiction에서 '오일리 스킨에 HA 세럼이 왜 필요한가'라는 교육형 댓글 스레드가 토리든을 예시로 계속 인용"
+        },
+        {
+          title: "▸ 4단계: 세포라 입점이 다시 바이럴을 일으킴",
+          content: "2024년 세포라 입점 뉴스 자체가 다시 TikTok 콘텐츠 소재가 됨 ('세포라에서 K-뷰티 발견 vlog')\n'세포라에서 토리든 봤다'는 영상이 수만 뷰를 기록 — 오프라인 발견이 온라인 콘텐츠가 되는 역전 현상"
+        }
+      ],
+      formula: "성분 교육(저분자 HA) + 화해 신뢰 → Reddit/TikTok 동시 확산 → 세포라 입점으로 재점화",
+      steps: [
+        "화해앱 1위\n성분 신뢰 형성",
+        "해외 K-뷰티\n유튜버 발견",
+        "TikTok\nPR 폭격",
+        "Reddit\n검증 스레드",
+        "세포라 입점\n재점화"
+      ]
+    },
+    {
+      id: "anua",
+      name: "02 · 아누아 (ANUA)",
+      subtitle: "어성초 24억 뷰 — '한국 잡초'가 세계를 바꾼 이야기",
+      stats: [
+        { label: "2024년 매출", value: "약 4,278억원 — 한국 인디 뷰티 브랜드 1위 (더파운더즈 기준)" },
+        { label: "해외 비중", value: "전체 매출의 80% 이상이 해외 (한국 브랜드 이례적 수준)" },
+        { label: "TikTok 누적 조회수", value: "어성초 클렌징오일 해시태그 3억 3,800만 뷰 / 브랜드 전체 24억 뷰+" },
+        { label: "TikTok Shop", value: "K-뷰티 카테고리 판매 2위 (2024 기준)" },
+        { label: "아마존", value: "2024 아마존 Top Brand 선정 / Prime Day 토너 카테고리 1위" }
+      ],
+      analysis: [
+        {
+          title: "▸ 1단계: 성분의 '이국화(Exoticization)' 전략",
+          content: "어성초(Heartleaf)는 한국에서 흔한 약초다. 그런데 미국에서는 들어본 적도 없는 신기한 성분이다. 아누아는 이 갭을 정확히 이용했다. '77%'라는 숫자는 투명성의 신호이자 브랜딩 카피다. 미국 소비자 입장에서 '한국에서 수백 년 쓰던 식물이 피부에 좋다'는 스토리는 설득력 있고 이국적이다."
+        },
+        {
+          title: "▸ 2단계: 10단계 루틴 → 5단계로 단순화 — 입문자 타깃",
+          content: "'K-뷰티 루틴은 10단계'라는 인식이 서구권에 퍼져 있었음. 아누아는 이 두려움을 직접 공략\n'클렌징오일 + 토너 2개로도 K-뷰티 완성'이라는 루틴 교육 콘텐츠가 입문자를 폭발적으로 끌어들임\n이 전략은 TikTok의 '62%가 튜토리얼을 선호한다'는 플랫폼 특성과 완벽하게 맞아떨어짐"
+        },
+        {
+          title: "▸ 3단계: 카디비(Cardi B) 자발적 언급 — 비계획 바이럴의 최정점",
+          content: "2023년 카디비가 자신의 SNS에서 아누아 제품을 자발적으로 추천하는 영상을 올렸다. 9시간 만에 300만 뷰. 이것은 아누아가 집행한 광고가 아니었다. 이런 자발적 셀러브리티 언급은 어필리에이트 구조가 아니라 진짜 제품력에서만 나온다. 이 영상이 전 세계 뷰티 미디어에 확산되면서 '카디비가 쓰는 K-뷰티'라는 포지셔닝이 만들어졌다."
+        },
+        {
+          title: "▸ 4단계: Reddit의 양면 작용 — 논란이 오히려 검색을 늘림",
+          content: "r/SkincareAddiction에서 '아누아가 리뷰에 돈을 줬다'는 의혹 스레드가 올라옴\n논란 스레드가 역설적으로 검색량을 폭발시킴 → '아누아가 뭐길래?'라는 신규 유입\n이미 쌓인 긍정 리뷰들이 의혹을 상쇄하면서 오히려 신뢰가 강화되는 역전 효과\nReddit의 특성: 논란 스레드일수록 댓글 수 많음 → 검색 알고리즘에서 더 높이 뜸"
+        },
+        {
+          title: "▸ 5단계: 국가별 다른 포지셔닝 — 시장별 맞춤 바이럴",
+          content: "미국: 이중세안 교육 + Glass Skin 루틴 ('K-뷰티 입문자 가이드')\n일본: 복숭아+비타민C 라인 강조 ('일본식 미백 감성'과 결합)\n한국: PDRN 성분 보습 강조 ('클리닉 성분이 화장품에')\n같은 브랜드가 시장마다 다른 성분과 스토리로 포지셔닝됨. 이것이 글로벌 80% 매출 비중의 핵심이다."
+        }
+      ],
+      formula: "이국적 성분 + 루틴 교육 + 셀럽 자발 언급 + 시장별 맞춤 포지셔닝",
+      steps: [
+        "어성초\n이국화 스토리",
+        "루틴 교육\n입문자 공략",
+        "카디비\n자발 언급",
+        "Reddit\n논란→검색 증가",
+        "국가별\n다른 훅"
+      ]
+    },
+    {
+      id: "celimax",
+      name: "03 · 셀리맥스 (celimax)",
+      subtitle: "레티날 선점 — '성분 카테고리를 브랜드가 된 방법'",
+      stats: [
+        { label: "매출 성장", value: "2022년 172억 → 2025년 1,700억 (3년 10배) / 2026년 4,000억 목표" },
+        { label: "아마존", value: "미국 세럼 카테고리 1위 / 70개국 수출" },
+        { label: "TikTok", value: "50,000개+ 브랜드 해시태그 / 수백만 뷰 / 더마톨로지스트 무후원 리뷰 다수" },
+        { label: "얼타뷰티", value: "전 미국 1,300개 매장 입점 (2024년)" },
+        { label: "레딧 언급", value: "r/SkincareAddiction에서 'retinal' 검색 시 셀리맥스가 최상위 언급 제품" }
+      ],
+      analysis: [
+        {
+          title: "▸ 1단계: 레티날 vs 레티놀 — 교육적 논쟁을 만들어냈다",
+          content: "'레티놀은 많이 알지만 레티날은 뭔가요?'라는 질문이 TikTok에서 수천 개의 콘텐츠로 재생산됐다. '레티놀보다 11배 효과적이고 자극은 적다'는 메시지는 스킨케어 관심층 모두가 클릭할 수밖에 없는 훅이다. 셀리맥스가 레티날 카테고리에서 먼저 손을 들었기 때문에 '레티날=셀리맥스'라는 공식이 형성됐다."
+        },
+        {
+          title: "▸ 2단계: 더마톨로지스트 콘텐츠 — 무후원 검증이 핵심",
+          content: "TikTok의 피부과 의사, 코스메틱 케미스트 계정들이 자발적으로 셀리맥스 성분을 분석\n'코스메틱 케미스트가 본 셀리맥스 레티날 (무후원)' 형식이 수만 좋아요 달성\n더마톨로지스트의 검증 = 아마존 구매 페이지의 Q&A와 리뷰가 더 강해지는 선순환\nMarie Claire, Stylevana 등 뷰티 에디터들의 무후원 리뷰가 추가적 SEO 효과 창출"
+        },
+        {
+          title: "▸ 3단계: '나노 레티날 + 마이크로스파이큘'이라는 기술 스토리",
+          content: "단순히 '레티날 있음'이 아니라 '나노 크기 레티날을 20만 개 마이크로스파이큘로 전달한다'는 기술 스토리가 TikTok의 '메커니즘 설명형' 콘텐츠 포맷에 완벽하게 맞아떨어졌다. 눈에 보이지 않는 기술을 눈에 보이는 영상으로 만들 수 있는 구조다."
+        },
+        {
+          title: "▸ 4단계: 아마존 카테고리 1위 → 리테일 입점 도미노",
+          content: "아마존 세럼 카테고리 1위 달성이 '이미 소비자가 검증했다'는 신호로 얼타 바이어에게 작용\n얼타 1,300개 전 매장 입점 → '얼타에서 봤어' TikTok 콘텐츠 재점화\n이 도미노 구조가 셀리맥스를 3년 만에 10배 성장시킨 핵심 메커니즘"
+        }
+      ],
+      formula: "레티날 카테고리 선점 + 더마 무후원 검증 + 기술 스토리 + 아마존 1위 → 얼타 도미노",
+      steps: [
+        "레티날\n카테고리 선점",
+        "더마톨로지스트\n무후원 검증",
+        "기술 스토리\n(나노+스파이큘)",
+        "아마존\n카테고리 1위",
+        "얼타 전 매장\n입점"
+      ]
+    },
+    {
+      id: "dralthea",
+      name: "04 · Dr.Althea (닥터알테아)",
+      subtitle: "345 Relief Cream — Google Trends 5,000% 급등의 비밀",
+      stats: [
+        { label: "345 크림 판매", value: "누적 1,500만 병 (글로벌 베스트셀러)" },
+        { label: "미국 성장률", value: "2023년 미국 진출 후 2년 만에 북미 매출 1,415% 성장" },
+        { label: "Google Trends", value: "345 Relief Cream 검색량 5,000%+ 급등 (최근)" },
+        { label: "TikTok", value: "#345reliefcream 2,430만+ 포스트 / 1,800만+ 뷰" },
+        { label: "리테일", value: "얼타뷰티 1,350개 매장 (2026년 2월 완료) / 영국 Boots 입점 / 세포라 입점 후 품절" }
+      ],
+      analysis: [
+        {
+          title: "▸ 1단계: '345'라는 이름 자체가 알고리즘이다",
+          content: "3가지 트러블 케어 성분, 4가지 영양 성분, 5가지 진정 성분. 'The 3-4-5 formula'라는 명칭은 TikTok에서 검색 가능하고, 숫자가 명확해서 크리에이터들이 설명하기 쉽다. 콘텐츠가 만들어지기 좋은 제품명이 바이럴의 출발이었다."
+        },
+        {
+          title: "▸ 2단계: '민감한 피부도 쓸 수 있는 유일한 아크네 크림'",
+          content: "기존 여드름 크림들은 자극적 → '쓰다가 피부 더 망했다'는 후기가 Reddit에 넘쳐남\n345 크림은 향료·알코올 없는 순한 공식 + 여드름 케어 = 레드 오션에서 블루오션 발견\n'오일리 민감성 여드름 피부'라는 매우 구체적 고민에 대한 명확한 해답으로 포지셔닝\nYahoo Beauty, Grazia UK 등 뷰티 에디터들이 '피부과 의사도 인정한 제품'으로 소개"
+        },
+        {
+          title: "▸ 3단계: PDRN 성분이 Reddit에서 교육 스레드를 만들었다",
+          content: "PDRN(폴리디옥시리보뉴클레오타이드)은 병원 시술에 쓰이던 성분 → '클리닉 성분이 화장품에?' 훅\nr/SkincareAddiction에서 'PDRN in skincare' 스레드가 수백 댓글 달리며 셀리맥스와 함께 자주 인용\n성분이 복잡할수록 Reddit 유저들이 설명하고 싶어하는 특성 → 자발적 교육 콘텐츠 생성"
+        },
+        {
+          title: "▸ 4단계: Boots·세포라 품절 → '구하기 어렵다'는 희소성 바이럴",
+          content: "영국 Boots와 세포라에서 345 크림이 품절됐다는 소식이 TikTok에서 콘텐츠가 됐다. '품절 전에 빨리 사라'라는 콘텐츠 포맷은 구매 전환율을 극적으로 높인다. 품절 자체가 마케팅이 되는 구조다."
+        },
+        {
+          title: "▸ 5단계: 피부색 다양성 — 멜라닌 세이프 포지셔닝",
+          content: "'모든 피부 톤에 안전'이라는 메시지가 흑인, 라틴계 뷰티 크리에이터들에게 어필\n나이지리아, 필리핀, 인도네시아 TikTok에서 동시다발 리뷰 → 진정한 글로벌 바이럴\n#nigeriantiktok + #345reliefcream 조합의 영상들이 수십만 뷰 달성"
+        }
+      ],
+      formula: "네이밍이 알고리즘 → 민감피부 블루오션 → PDRN 교육 스레드 → 품절 희소성 → 다양성 포용",
+      steps: [
+        "345 네이밍\n검색 친화적",
+        "민감+여드름\n블루오션",
+        "PDRN\nReddit 교육",
+        "Boots·세포라\n품절 희소성",
+        "다인종\n글로벌 확산"
+      ]
+    },
+    {
+      id: "dongkook",
+      name: "05 · 동국제약 셀탈리온",
+      subtitle: "제약사 신뢰 자산 → 뷰티 전이의 교과서",
+      stats: [],
+      analysis: [
+        {
+          title: "▸ 제약 브랜드의 신뢰가 K-뷰티에서 왜 강한가",
+          content: "서구 소비자들은 'Dr.'나 제약사 명칭에 강한 신뢰를 보인다. 동국제약은 마데카솔(마데카소사이드)로 쌓은 수십 년의 브랜드 자산이 있다. 마데카소사이드는 이미 CeraVe, COSRX 등을 통해 글로벌 스킨케어 커뮤니티에서 검증된 성분이다."
+        },
+        {
+          title: "▸ 바이럴 구조",
+          content: "Reddit r/AsianBeauty에서 '마데카소사이드가 들어간 좋은 제품 추천' 스레드 → 동국제약 계열 제품 언급\n'병원에서 쓰던 성분이 화장품에'라는 더마 뷰티 트렌드와 정확히 부합\n한계: 마케팅 속도가 인디 브랜드보다 느림 → 빠른 트렌드 대응 어려움\n기회: '제약사가 만든 K-뷰티'라는 포지셔닝은 아직 덜 개척된 영역"
+        }
+      ],
+      lesson: "배울 점: 기존 신뢰 자산을 뷰티 채널로 전이하는 방식. 단, 속도가 생명인 디지털 마케팅에서는 내재화 필요."
+    },
+    {
+      id: "athome",
+      name: "06 · 엣홈 (At Home)",
+      subtitle: "홈케어 트렌드 + 루틴 번들 — AOV를 올리는 전략",
+      stats: [],
+      analysis: [
+        {
+          title: "▸ '병원 시술을 집에서'라는 트렌드와의 정확한 타이밍",
+          content: "팬데믹 이후 '집에서 하는 프로 케어' 트렌드가 폭발했다. 마이크로니들링, 갈바닉, LED 디바이스 등 홈케어 시장이 커지면서 엣홈의 포지셔닝이 맞아떨어졌다."
+        },
+        {
+          title: "▸ 바이럴 구조",
+          content: "YouTube/인스타그램 '루틴 튜토리얼' 포맷: 디바이스 + 세럼 + 마스크 순서 영상이 저장율 높음\n번들 판매 → AOV(객단가) 상승 → 어필리에이터 커미션 수익 커짐 → 어필리에이터가 더 적극 홍보\nTikTok에서 '집에서 클리닉 효과' 비교 영상이 강한 전환율을 보임"
+        }
+      ],
+      lesson: "배울 점: 루틴 번들 = AOV 상승 + 재구매율 상승 + 어필리에이터 동기 강화. 세 마리 토끼를 동시에 잡는 구조."
+    },
+    {
+      id: "eqqualberry",
+      name: "07 · EQQUALBERRY (이퀄베리)",
+      subtitle: "클린뷰티 + 패키지가 콘텐츠 — Z세대 미학 공략",
+      stats: [],
+      analysis: [
+        {
+          title: "▸ 패키지가 언박싱 콘텐츠가 되는 구조",
+          content: "이퀄베리의 패키지 디자인은 그 자체가 콘텐츠다. 인스타그램의 언박싱 영상, 개봉샷 콘텐츠에 최적화되어 있다. Z세대에게 스킨케어 제품은 단순한 기능품이 아니라 '공유하고 싶은 오브젝트'다."
+        },
+        {
+          title: "▸ 바이럴 구조",
+          content: "'Clean Beauty + 기능성' 두 가지가 동시에 충족 — 현재 글로벌 트렌드와 완벽한 매칭\n인스타그램 그리드 미학: 패키지 색감이 피드와 어울림 → 유저들이 자발적으로 공유\nThreads에서 인디 뷰티 팬덤과의 소통을 통해 '작은 브랜드 응원' 문화와 결합"
+        }
+      ],
+      lesson: "배울 점: 패키지 자체를 UGC 소재로 설계하라. 개봉샷이 콘텐츠가 되면 크리에이터 비용 0원으로 콘텐츠 수백 개 확보."
+    },
+    {
+      id: "drmelaxin",
+      name: "08 · 닥터멜락신",
+      subtitle: "브라이트닝 특화 — 다크스팟 니즈 글로벌 공략",
+      stats: [],
+      analysis: [
+        {
+          title: "▸ 인종적 다양성을 가진 시장에서의 브라이트닝 성분 포지셔닝",
+          content: "다크스팟/브라이트닝 케어는 동남아, 중동, 남미, 아프리카계 커뮤니티에서 압도적 관심 카테고리다. 닥터멜락신은 멜라닌 케어 전문 포지셔닝으로 이 거대한 미개척 시장을 직접 겨냥했다."
+        },
+        {
+          title: "▸ 바이럴 구조",
+          content: "TikTok에서 '#darkspots', '#hyperpigmentation' 해시태그 활용 → 문제 중심 타깃팅\n'Dr.' 네이밍이 피부과 레벨의 신뢰를 즉시 전달 (광고비 없이 포지셔닝)\nReddit r/AsianBeauty, r/IndianSkincareAddicts, r/muacirclejerk 등 다양한 피부톤 커뮤니티에서 언급"
+        }
+      ],
+      lesson: "배울 점: 타깃 시장의 최대 피부 고민을 성분으로 직결하라. 'whitening' 대신 'brightening'으로 표현 통일 필수."
+    }
+  ],
+  outro: {
+    title: "8개 브랜드 바이럴 공통 패턴 — 최종 통합 분석",
+    subtitle: "8개 브랜드를 분석하면 바이럴은 우연이 아니라 설계다. 공통 패턴이 있다.",
+    patterns: [
+      {
+        title: "공통 패턴 1: 'Reddit → TikTok → Google' 순서가 아니라 동시다발",
+        content: "예전엔 'Reddit에서 검증 → TikTok에서 확산'이라는 순서가 있었다. 이제는 TikTok 영상이 Reddit 스레드에 링크되고, Reddit 댓글이 TikTok 스크립트가 되고, 둘 다 Google 검색을 올린다. 플랫폼 간 크로스 폴리네이션이 동시에 일어난다.",
+        table: [
+          { step: "1단계: 훅 설계", desc: "1개의 강한 성분/문제/스토리 → TikTok 15초 훅으로 변환 가능해야 함" },
+          { step: "2단계: 교육형 확산", desc: "스킨케어 교육 콘텐츠가 저장율 높음 → 알고리즘 선호 → 자연 확산" },
+          { step: "3단계: Reddit 검증", desc: "TikTok 유저들이 'Reddit' 검색 → r/SkincareAddiction에서 실제 성분 확인" },
+          { step: "4단계: Google 폭발", desc: "Reddit+TikTok 동시 언급 → 검색 알고리즘이 '인기 키워드'로 판단 → 트렌딩" },
+          { step: "5단계: 리테일 도미노", desc: "온라인 전환 데이터 → 얼타·세포라 바이어 설득 → 입점 → 재점화" }
+        ]
+      },
+      {
+        title: "공통 패턴 2: '더마/코스메틱 케미스트 무후원 리뷰'가 신뢰의 핵심",
+        content: "토리든, 셀리맥스, Dr.Althea 모두 피부과 전문의나 코스메틱 케미스트 TikTok 계정들의 무후원 리뷰가 바이럴의 가속 페달이었다. 이는 돈으로 살 수 없는 신뢰다. 이런 리뷰를 받으려면 성분이 진짜여야 한다."
+      },
+      {
+        title: "공통 패턴 3: '허수 조회수'는 오히려 마이너스",
+        content: "미팅에서 나온 인사이트처럼 TikTok 뷰수 가공은 시장이 이미 알고 있다. 소비자들은 이제 조회수보다 댓글의 질, 리뷰 다양성, Reddit 언급을 더 신뢰한다. 실제 성과는 아마존 순위, 세포라 매출, Reddit 스레드 수로 측정된다."
+      },
+      {
+        title: "공통 패턴 4: 성분 퍼스트, 브랜드 세컨드",
+        content: "",
+        table2: [
+          { brand: "토리든", desc: "저분자 히알루론산 → 그게 토리든 제품" },
+          { brand: "아누아", desc: "어성초 77% → 그게 아누아 토너" },
+          { brand: "셀리맥스", desc: "레티날 → 그게 셀리맥스 부스터" },
+          { brand: "Dr.Althea", desc: "PDRN + 니아신아마이드 → 그게 345 크림" }
+        ]
+      },
+      {
+        title: "공통 패턴 5: 오프라인 리테일 입점은 '결과'지 '수단'이 아니다",
+        content: "세포라, 얼타, Boots 입점은 모두 온라인 바이럴과 판매 데이터가 먼저였다. 바이어들이 SNS와 아마존 순위를 보고 제안하는 구조다. 온라인에서 먼저 증명하면 오프라인은 따라온다."
+      }
+    ],
+    actionsTitle: "내 사업에 당장 적용하는 7가지 액션",
+    actions: [
+      "성분 훅 하나 확정: '레티날', '어성초', '저분자 HA'처럼 15초 안에 설명되는 성분 스토리 만들기",
+      "Reddit r/SkincareAddiction에 해당 성분이 이미 언급됐는지 검색 → 이미 수요 있는 성분 선택",
+      "코스메틱 케미스트/더마톨로지스트 TikTok 계정 20개 팔로우 → 성분 검증 받을 관계 구축",
+      "아마존 해당 카테고리 'Best Seller' 배지 먼저 노리기 → 리뷰 100개가 목표",
+      "Threads에서 업계 대표 팔로우 + 의미 있는 댓글 → 인디 브랜드 생태계 신뢰 계좌 쌓기",
+      "패키지 언박싱이 콘텐츠 될 수 있게 설계 → Z세대가 공유하고 싶은 비주얼 필수",
+      "품절 경험 의도적으로 만들기 → '한정 드롭' 구조로 희소성 마케팅"
+    ],
+    conclusion: "결론: 8개 브랜드 모두 바이럴은 '우연한 폭발'이 아니었다. 성분 교육 + 플랫폼별 검증 + 리테일 도미노라는 설계된 구조였다."
+  }
+};
+
+function App() {
+  const [activeTab, setActiveTab] = useState('intro');
+
+  // 본문 안에서 줄바꿈(\n) 처리 헬퍼 함수
+  const formatText = (text) => {
+    if (!text) return null;
+    return text.split('\n').map((line, index) => (
+      <React.Fragment key={index}>
+        {line}
+        <br />
+      </React.Fragment>
+    ));
+  };
+
+  const renderContent = () => {
+    if (activeTab === 'intro') {
+      return (
+        <div className="animate-fadeIn">
+          <div className="bg-indigo-600 text-white rounded-2xl p-8 mb-8 shadow-lg">
+            <h1 className="text-3xl font-bold mb-4 leading-tight">{formatText(viralData.intro.title)}</h1>
+            <p className="text-indigo-100 text-lg whitespace-pre-line">{viralData.intro.subtitle}</p>
+          </div>
+          
+          <div className="bg-white rounded-2xl p-8 shadow-sm border border-slate-100 mb-8">
+            <h2 className="text-xl font-bold text-slate-800 mb-4">{viralData.intro.section1Title}</h2>
+            <p className="text-slate-600 mb-6">{viralData.intro.section1Desc}</p>
+            
+            <div className="overflow-x-auto">
+              <table className="w-full border-collapse">
+                <thead>
+                  <tr className="bg-slate-50 border-b border-slate-200 text-left">
+                    <th className="p-4 font-semibold text-slate-700 w-1/4">플랫폼</th>
+                    <th className="p-4 font-semibold text-slate-700">K-뷰티에서의 역할</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {viralData.intro.platforms.map((p, i) => (
+                    <tr key={i} className="border-b border-slate-100 hover:bg-slate-50/50 transition-colors">
+                      <td className="p-4 font-medium text-slate-800">{p.name}</td>
+                      <td className="p-4 text-slate-600 leading-relaxed">{p.role}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          
+          <div className="bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-100 rounded-2xl p-6 shadow-sm">
+            <div className="flex items-start gap-4">
+              <Lightbulb className="w-6 h-6 text-indigo-600 flex-shrink-0 mt-1" />
+              <div>
+                <h3 className="font-bold text-slate-800 mb-2">핵심 메커니즘</h3>
+                <p className="text-slate-700 font-medium">{viralData.intro.mechanism}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    if (activeTab === 'outro') {
+      return (
+        <div className="animate-fadeIn">
+           <div className="bg-slate-800 text-white rounded-2xl p-8 mb-8 shadow-lg">
+            <h1 className="text-3xl font-bold mb-4">{viralData.outro.title}</h1>
+            <p className="text-slate-300 text-lg">{viralData.outro.subtitle}</p>
+          </div>
+
+          <div className="space-y-8">
+            {viralData.outro.patterns.map((pattern, idx) => (
+              <div key={idx} className="bg-white rounded-2xl p-8 shadow-sm border border-slate-100">
+                <h3 className="text-xl font-bold text-slate-800 mb-4">{pattern.title}</h3>
+                {pattern.content && <p className="text-slate-600 leading-relaxed mb-6">{pattern.content}</p>}
+                
+                {pattern.table && (
+                  <div className="overflow-x-auto bg-slate-50 rounded-xl p-1">
+                    <table className="w-full border-collapse">
+                      <thead>
+                        <tr className="border-b border-slate-200 text-left">
+                          <th className="p-3 font-semibold text-slate-700 w-1/3">단계</th>
+                          <th className="p-3 font-semibold text-slate-700">메커니즘</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {pattern.table.map((row, i) => (
+                          <tr key={i} className="border-b border-slate-200/60 last:border-0">
+                            <td className="p-3 font-medium text-indigo-600">{row.step}</td>
+                            <td className="p-3 text-slate-600">{row.desc}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+
+                {pattern.table2 && (
+                  <div className="overflow-x-auto bg-slate-50 rounded-xl p-1">
+                    <table className="w-full border-collapse">
+                      <thead>
+                        <tr className="border-b border-slate-200 text-left">
+                          <th className="p-3 font-semibold text-slate-700 w-1/3">브랜드</th>
+                          <th className="p-3 font-semibold text-slate-700">성분이 먼저, 브랜드는 나중</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {pattern.table2.map((row, i) => (
+                          <tr key={i} className="border-b border-slate-200/60 last:border-0">
+                            <td className="p-3 font-bold text-slate-800">{row.brand}</td>
+                            <td className="p-3 text-slate-600">{row.desc}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+              </div>
+            ))}
+
+            <div className="bg-indigo-50 border border-indigo-100 rounded-2xl p-8 shadow-sm">
+              <h3 className="text-xl font-bold text-indigo-900 mb-6 flex items-center gap-2">
+                <CheckCircle2 className="w-6 h-6 text-indigo-600" />
+                {viralData.outro.actionsTitle}
+              </h3>
+              <div className="space-y-3">
+                {viralData.outro.actions.map((action, idx) => (
+                  <div key={idx} className="flex gap-4 items-start bg-white p-4 rounded-xl shadow-sm border border-indigo-50">
+                    <span className="flex-shrink-0 w-8 h-8 flex items-center justify-center bg-indigo-100 text-indigo-700 font-bold rounded-full text-sm">
+                      {idx + 1}
+                    </span>
+                    <p className="text-slate-700 pt-1 leading-relaxed">{action}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="bg-slate-900 text-white rounded-2xl p-6 text-center font-medium text-lg">
+              {viralData.outro.conclusion}
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    const brand = viralData.brands.find(b => b.id === activeTab);
+    if (!brand) return null;
+
+    return (
+      <div className="animate-fadeIn">
+        <div className="mb-8">
+          <h1 className="text-3xl font-extrabold text-slate-900 mb-2">{brand.name}</h1>
+          <p className="text-xl text-slate-500 font-medium">{brand.subtitle}</p>
+        </div>
+
+        {brand.stats && brand.stats.length > 0 && (
+          <div className="bg-white rounded-2xl shadow-sm border border-slate-200 mb-8 overflow-hidden">
+            <div className="bg-slate-50 px-6 py-4 border-b border-slate-200 flex items-center gap-2">
+              <BarChart3 className="w-5 h-5 text-slate-600" />
+              <h3 className="font-bold text-slate-800">📊 성장 수치</h3>
+            </div>
+            <div className="p-0">
+              <table className="w-full text-left border-collapse">
+                <thead>
+                  <tr className="bg-slate-50/50 text-slate-500 text-sm border-b border-slate-100">
+                    <th className="px-6 py-3 font-medium w-1/3">지표</th>
+                    <th className="px-6 py-3 font-medium">수치</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  {brand.stats.map((stat, i) => (
+                    <tr key={i} className="hover:bg-slate-50/50 transition-colors">
+                      <td className="px-6 py-4 font-semibold text-slate-700 align-top">{stat.label}</td>
+                      <td className="px-6 py-4 text-slate-600 align-top">{stat.value}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        )}
+
+        <div className="bg-white rounded-2xl shadow-sm border border-slate-200 mb-8 p-6 lg:p-8">
+          <div className="flex items-center gap-2 mb-6">
+            <Search className="w-5 h-5 text-indigo-600" />
+            <h3 className="text-xl font-bold text-slate-800">🔬 바이럴 원인 분석</h3>
+          </div>
+          
+          <div className="space-y-8">
+            {brand.analysis.map((item, i) => (
+              <div key={i} className="pl-4 border-l-4 border-indigo-100">
+                <h4 className="font-bold text-lg text-slate-800 mb-3">{item.title}</h4>
+                <p className="text-slate-600 leading-relaxed whitespace-pre-line">{item.content}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {brand.lesson && (
+          <div className="bg-yellow-50 border border-yellow-200 rounded-2xl p-6 shadow-sm flex items-start gap-4">
+            <AlertCircle className="w-6 h-6 text-yellow-600 flex-shrink-0 mt-1" />
+            <p className="text-yellow-800 font-medium leading-relaxed whitespace-pre-line">{brand.lesson}</p>
+          </div>
+        )}
+
+        {brand.formula && (
+          <div className="bg-slate-900 text-white rounded-2xl p-6 md:p-8 shadow-lg mt-8">
+            <h4 className="text-indigo-400 font-bold mb-4 text-sm tracking-wider uppercase">바이럴 공식</h4>
+            <p className="text-xl font-medium leading-relaxed mb-8">{brand.formula}</p>
+            
+            {brand.steps && brand.steps.length > 0 && (
+              <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
+                {brand.steps.map((step, i) => (
+                  <div key={i} className="bg-slate-800 rounded-xl p-4 text-center border border-slate-700 relative">
+                    <div className="text-xs text-slate-400 mb-2 font-bold">STEP {i + 1}</div>
+                    <div className="text-sm font-medium whitespace-pre-line leading-tight">{step}</div>
+                    {i < brand.steps.length - 1 && (
+                      <ChevronRight className="hidden md:block absolute -right-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-600 z-10" />
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+      </div>
+    );
+  };
+
+  const navItems = [
+    { id: 'intro', label: '구조 이해', icon: BookOpen },
+    { id: 'torriden', label: '01. 토리든', icon: TrendingUp },
+    { id: 'anua', label: '02. 아누아', icon: Hash },
+    { id: 'celimax', label: '03. 셀리맥스', icon: Search },
+    { id: 'dralthea', label: '04. Dr.Althea', icon: TrendingUp },
+    { id: 'dongkook', label: '05. 동국제약', icon: CheckCircle2 },
+    { id: 'athome', label: '06. 엣홈', icon: Instagram },
+    { id: 'eqqualberry', label: '07. 이퀄베리', icon: MessageCircle },
+    { id: 'drmelaxin', label: '08. 닥터멜락신', icon: ShoppingBag },
+    { id: 'outro', label: '최종 분석', icon: Lightbulb },
+  ];
+
+  return (
+    <div className="min-h-screen bg-slate-50 font-sans text-slate-900 flex flex-col md:flex-row">
+      {/* Sidebar Navigation */}
+      <nav className="w-full md:w-72 bg-white border-r border-slate-200 flex-shrink-0 md:min-h-screen p-4 md:sticky top-0 h-auto md:h-screen overflow-y-auto">
+        <div className="mb-8 p-4">
+          <h1 className="text-lg font-black text-indigo-900 leading-tight">K-뷰티<br/>바이럴 심층 분석</h1>
+        </div>
+        <div className="space-y-1">
+          {navItems.map((item) => {
+            const Icon = item.icon;
+            const isActive = activeTab === item.id;
+            return (
+              <button
+                key={item.id}
+                onClick={() => setActiveTab(item.id)}
+                className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left transition-all duration-200 ${
+                  isActive 
+                  ? 'bg-indigo-50 text-indigo-700 font-bold' 
+                  : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium'
+                }`}
+              >
+                <Icon className={`w-5 h-5 ${isActive ? 'text-indigo-600' : 'text-slate-400'}`} />
+                {item.label}
+              </button>
+            )
+          })}
+        </div>
+      </nav>
+
+      {/* Main Content Area */}
+      <main className="flex-1 p-6 md:p-12 max-w-5xl mx-auto w-full">
+        {renderContent()}
+      </main>
+
+      <style dangerouslySetInnerHTML={{__html: `
+        @keyframes fadeIn {
+          from { opacity: 0; transform: translateY(10px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fadeIn {
+          animation: fadeIn 0.4s ease-out forwards;
+        }
+      `}} />
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+
+  </script>
+</body>
+</html>
