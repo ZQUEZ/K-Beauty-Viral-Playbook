@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>출장 보고서 템플릿</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: white !important; }
+      .page-break { page-break-before: always; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+  <!-- 사용 안내 (인쇄 시 숨김) -->
+  <div class="no-print bg-amber-50 border-b border-amber-200 px-6 py-4 text-sm text-amber-900">
+    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <strong>📝 사용법:</strong>
+        아래 <code class="bg-amber-100 px-1 rounded">[ ]</code> 안의 안내문을 실제 내용으로 교체하세요.
+        사진은 <code class="bg-amber-100 px-1 rounded">&lt;img src="…"&gt;</code> 경로만 바꾸면 됩니다.
+      </div>
+      <button onclick="window.print()" class="px-4 py-2 bg-slate-800 text-white rounded-lg hover:bg-slate-700">
+        🖨️ PDF로 저장 / 인쇄
+      </button>
+    </div>
+  </div>
+
+  <main class="max-w-5xl mx-auto p-6 md:p-12">
+
+    <!-- ───────── 표지 ───────── -->
+    <header class="mb-12 pb-8 border-b-2 border-slate-200">
+      <div class="text-sm uppercase tracking-widest text-slate-500 mb-2">Business Trip Report</div>
+      <h1 class="text-4xl md:text-5xl font-bold text-slate-900 leading-tight mb-4">
+        [출장 제목 — 예: 2026 코스모프로프 볼로냐 참관 및 유럽 바이어 미팅]
+      </h1>
+      <p class="text-lg text-slate-600">[한 줄 요약 — 이번 출장의 핵심 목적과 성과를 한 문장으로]</p>
+
+      <div class="mt-8 grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div>
+          <div class="text-xs text-slate-500 uppercase">기간</div>
+          <div class="font-semibold text-slate-900 mt-1">[YYYY.MM.DD ~ YYYY.MM.DD]</div>
+        </div>
+        <div>
+          <div class="text-xs text-slate-500 uppercase">출장지</div>
+          <div class="font-semibold text-slate-900 mt-1">[국가 · 도시]</div>
+        </div>
+        <div>
+          <div class="text-xs text-slate-500 uppercase">출장자</div>
+          <div class="font-semibold text-slate-900 mt-1">[성명 / 직책]</div>
+        </div>
+        <div>
+          <div class="text-xs text-slate-500 uppercase">작성일</div>
+          <div class="font-semibold text-slate-900 mt-1">[YYYY.MM.DD]</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ───────── 1. 출장 개요 ───────── -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-2">
+        <span class="inline-block w-1 h-7 bg-blue-600 rounded"></span>
+        1. 출장 개요
+      </h2>
+      <div class="bg-white rounded-xl border border-slate-200 p-6 space-y-4">
+        <div>
+          <div class="text-sm font-semibold text-slate-500 mb-1">출장 목적</div>
+          <p class="text-slate-800">[예: 유럽 K-뷰티 트렌드 현장 확인 / 신규 디스트리뷰터 미팅 / 부스 운영]</p>
+        </div>
+        <div>
+          <div class="text-sm font-semibold text-slate-500 mb-1">주요 일정</div>
+          <ul class="list-disc list-inside text-slate-800 space-y-1">
+            <li>[Day 1 — 출국 및 현지 도착]</li>
+            <li>[Day 2 — 코스모프로프 부스 운영 / 바이어 A사 미팅]</li>
+            <li>[Day 3 — 바이어 B·C사 미팅 / 현지 H&B 스토어 시장조사]</li>
+            <li>[Day 4 — 귀국]</li>
+          </ul>
+        </div>
+        <div>
+          <div class="text-sm font-semibold text-slate-500 mb-1">출장 비용 요약</div>
+          <p class="text-slate-800">[항공 / 숙박 / 식대 / 기타 — 합계 ₩XXX,XXX]</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────── 2. 핵심 인사이트 ───────── -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-2">
+        <span class="inline-block w-1 h-7 bg-emerald-600 rounded"></span>
+        2. 핵심 인사이트 (Key Insights)
+      </h2>
+      <p class="text-slate-600 mb-5 text-sm">현장에서 얻은 통찰을 3~5개로 정리. "관찰 → 의미 → 우리에게 시사하는 점" 구조로 작성.</p>
+
+      <div class="space-y-4">
+
+        <!-- 인사이트 카드 (복제하여 사용) -->
+        <article class="bg-white rounded-xl border border-slate-200 p-6">
+          <div class="flex items-start gap-3">
+            <div class="flex-shrink-0 w-8 h-8 rounded-full bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center">1</div>
+            <div class="flex-1">
+              <h3 class="text-lg font-bold text-slate-900 mb-2">[인사이트 헤드라인 — 예: 유럽 시장은 '성분 스토리'보다 '루틴 단순화'에 반응한다]</h3>
+              <div class="space-y-2 text-slate-700 text-sm leading-relaxed">
+                <p><strong class="text-slate-900">관찰:</strong> [현장에서 본 구체적 사실 — 매장 진열, 소비자 반응, 경쟁사 동향 등]</p>
+                <p><strong class="text-slate-900">의미:</strong> [이 관찰이 시장에 대해 말해주는 것]</p>
+                <p><strong class="text-slate-900">시사점:</strong> [우리 브랜드/제품/마케팅에 어떻게 적용할지]</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="bg-white rounded-xl border border-slate-200 p-6">
+          <div class="flex items-start gap-3">
+            <div class="flex-shrink-0 w-8 h-8 rounded-full bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center">2</div>
+            <div class="flex-1">
+              <h3 class="text-lg font-bold text-slate-900 mb-2">[인사이트 헤드라인 2]</h3>
+              <div class="space-y-2 text-slate-700 text-sm leading-relaxed">
+                <p><strong class="text-slate-900">관찰:</strong> [ ... ]</p>
+                <p><strong class="text-slate-900">의미:</strong> [ ... ]</p>
+                <p><strong class="text-slate-900">시사점:</strong> [ ... ]</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="bg-white rounded-xl border border-slate-200 p-6">
+          <div class="flex items-start gap-3">
+            <div class="flex-shrink-0 w-8 h-8 rounded-full bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center">3</div>
+            <div class="flex-1">
+              <h3 class="text-lg font-bold text-slate-900 mb-2">[인사이트 헤드라인 3]</h3>
+              <div class="space-y-2 text-slate-700 text-sm leading-relaxed">
+                <p><strong class="text-slate-900">관찰:</strong> [ ... ]</p>
+                <p><strong class="text-slate-900">의미:</strong> [ ... ]</p>
+                <p><strong class="text-slate-900">시사점:</strong> [ ... ]</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ───────── 3. 미팅록 ───────── -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-2">
+        <span class="inline-block w-1 h-7 bg-indigo-600 rounded"></span>
+        3. 미팅록 (Meeting Notes)
+      </h2>
+      <p class="text-slate-600 mb-5 text-sm">미팅별로 카드를 복제해서 작성. 결정사항과 액션 아이템은 반드시 분리해서 기재.</p>
+
+      <div class="space-y-5">
+
+        <!-- 미팅 카드 (복제하여 사용) -->
+        <article class="bg-white rounded-xl border border-slate-200 overflow-hidden">
+          <header class="bg-slate-900 text-white px-6 py-3 flex flex-wrap justify-between items-center gap-2">
+            <h3 class="font-bold">미팅 #1 — [상대 회사명 / 미팅 주제]</h3>
+            <span class="text-xs text-slate-300">[YYYY.MM.DD · HH:MM @ 장소]</span>
+          </header>
+          <div class="p-6 space-y-4 text-sm">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <div class="text-xs font-semibold text-slate-500 uppercase mb-1">상대측 참석자</div>
+                <p class="text-slate-800">[이름 / 직책 / 회사]</p>
+              </div>
+              <div>
+                <div class="text-xs font-semibold text-slate-500 uppercase mb-1">우리측 참석자</div>
+                <p class="text-slate-800">[이름 / 직책]</p>
+              </div>
+            </div>
+
+            <div>
+              <div class="text-xs font-semibold text-slate-500 uppercase mb-1">논의 주제</div>
+              <ul class="list-disc list-inside text-slate-800 space-y-1">
+                <li>[주제 1]</li>
+                <li>[주제 2]</li>
+              </ul>
+            </div>
+
+            <div>
+              <div class="text-xs font-semibold text-slate-500 uppercase mb-1">주요 내용 요약</div>
+              <p class="text-slate-800 leading-relaxed">[미팅에서 오간 핵심 내용을 단락으로 정리. 상대방의 입장·관심사·우려사항·제안내용 등]</p>
+            </div>
+
+            <div class="bg-emerald-50 border-l-4 border-emerald-500 p-4 rounded">
+              <div class="text-xs font-bold text-emerald-700 uppercase mb-2">✓ 결정사항</div>
+              <ul class="list-disc list-inside text-slate-800 space-y-1">
+                <li>[합의된 내용 1]</li>
+                <li>[합의된 내용 2]</li>
+              </ul>
+            </div>
+
+            <div class="bg-amber-50 border-l-4 border-amber-500 p-4 rounded">
+              <div class="text-xs font-bold text-amber-700 uppercase mb-2">➔ 액션 아이템</div>
+              <table class="w-full text-sm">
+                <thead>
+                  <tr class="text-left text-xs text-slate-500 border-b border-amber-200">
+                    <th class="py-1 pr-3">담당</th>
+                    <th class="py-1 pr-3">내용</th>
+                    <th class="py-1">기한</th>
+                  </tr>
+                </thead>
+                <tbody class="text-slate-800">
+                  <tr class="border-b border-amber-100"><td class="py-2 pr-3">[이름]</td><td class="py-2 pr-3">[해야 할 일]</td><td class="py-2">[YYYY.MM.DD]</td></tr>
+                  <tr><td class="py-2 pr-3">[이름]</td><td class="py-2 pr-3">[해야 할 일]</td><td class="py-2">[YYYY.MM.DD]</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </article>
+
+        <!-- 미팅 카드 2 -->
+        <article class="bg-white rounded-xl border border-slate-200 overflow-hidden">
+          <header class="bg-slate-900 text-white px-6 py-3 flex flex-wrap justify-between items-center gap-2">
+            <h3 class="font-bold">미팅 #2 — [상대 회사명 / 미팅 주제]</h3>
+            <span class="text-xs text-slate-300">[YYYY.MM.DD · HH:MM @ 장소]</span>
+          </header>
+          <div class="p-6 text-sm text-slate-500 italic">
+            (미팅 #1 카드를 복사해서 채워주세요.)
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ───────── 4. 현장 사진 ───────── -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-2">
+        <span class="inline-block w-1 h-7 bg-rose-600 rounded"></span>
+        4. 현장 사진 (Photo Gallery)
+      </h2>
+      <p class="text-slate-600 mb-5 text-sm">사진은 <code class="bg-slate-100 px-1 rounded">./photos/</code> 폴더에 넣고 <code class="bg-slate-100 px-1 rounded">src</code>만 교체. 각 사진엔 반드시 캡션을 달아 맥락을 남겨주세요.</p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+        <figure class="bg-white rounded-xl border border-slate-200 overflow-hidden">
+          <div class="aspect-video bg-slate-100 flex items-center justify-center text-slate-400 text-sm">
+            <img src="./photos/photo-01.jpg" alt="현장 사진 1" class="w-full h-full object-cover"
+                 onerror="this.style.display='none'; this.parentNode.innerHTML='📷 [photo-01.jpg]'" />
+          </div>
+          <figcaption class="p-4">
+            <div class="text-xs text-slate-500 mb-1">[촬영일 · 장소]</div>
+            <p class="text-slate-800 text-sm">[캡션 — 무엇을 찍었고, 왜 중요한지]</p>
+          </figcaption>
+        </figure>
+
+        <figure class="bg-white rounded-xl border border-slate-200 overflow-hidden">
+          <div class="aspect-video bg-slate-100 flex items-center justify-center text-slate-400 text-sm">
+            <img src="./photos/photo-02.jpg" alt="현장 사진 2" class="w-full h-full object-cover"
+                 onerror="this.style.display='none'; this.parentNode.innerHTML='📷 [photo-02.jpg]'" />
+          </div>
+          <figcaption class="p-4">
+            <div class="text-xs text-slate-500 mb-1">[촬영일 · 장소]</div>
+            <p class="text-slate-800 text-sm">[캡션]</p>
+          </figcaption>
+        </figure>
+
+        <figure class="bg-white rounded-xl border border-slate-200 overflow-hidden">
+          <div class="aspect-video bg-slate-100 flex items-center justify-center text-slate-400 text-sm">
+            <img src="./photos/photo-03.jpg" alt="현장 사진 3" class="w-full h-full object-cover"
+                 onerror="this.style.display='none'; this.parentNode.innerHTML='📷 [photo-03.jpg]'" />
+          </div>
+          <figcaption class="p-4">
+            <div class="text-xs text-slate-500 mb-1">[촬영일 · 장소]</div>
+            <p class="text-slate-800 text-sm">[캡션]</p>
+          </figcaption>
+        </figure>
+
+        <figure class="bg-white rounded-xl border border-slate-200 overflow-hidden">
+          <div class="aspect-video bg-slate-100 flex items-center justify-center text-slate-400 text-sm">
+            <img src="./photos/photo-04.jpg" alt="현장 사진 4" class="w-full h-full object-cover"
+                 onerror="this.style.display='none'; this.parentNode.innerHTML='📷 [photo-04.jpg]'" />
+          </div>
+          <figcaption class="p-4">
+            <div class="text-xs text-slate-500 mb-1">[촬영일 · 장소]</div>
+            <p class="text-slate-800 text-sm">[캡션]</p>
+          </figcaption>
+        </figure>
+
+      </div>
+    </section>
+
+    <!-- ───────── 5. 종합 결론 ───────── -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-2">
+        <span class="inline-block w-1 h-7 bg-purple-600 rounded"></span>
+        5. 종합 결론 및 권고사항
+      </h2>
+      <div class="bg-gradient-to-br from-slate-900 to-slate-800 text-white rounded-xl p-6 md:p-8">
+        <div class="mb-6">
+          <div class="text-xs font-semibold text-slate-400 uppercase mb-2">한 줄 결론</div>
+          <p class="text-xl font-bold leading-relaxed">"[이번 출장의 본질을 한 문장으로 — 예: 유럽 시장은 K-뷰티에 열려 있으나, '단순화된 루틴 + 비건/클린 인증'이 진입 조건이다.]"</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
+          <div>
+            <div class="text-xs font-semibold text-emerald-300 uppercase mb-2">✓ 성과</div>
+            <ul class="list-disc list-inside space-y-1 text-slate-200">
+              <li>[달성한 것 1]</li>
+              <li>[달성한 것 2]</li>
+            </ul>
+          </div>
+          <div>
+            <div class="text-xs font-semibold text-rose-300 uppercase mb-2">! 한계 / 미해결 과제</div>
+            <ul class="list-disc list-inside space-y-1 text-slate-200">
+              <li>[한계 1]</li>
+              <li>[한계 2]</li>
+            </ul>
+          </div>
+        </div>
+        <div class="mt-6">
+          <div class="text-xs font-semibold text-amber-300 uppercase mb-2">➔ 다음 단계 권고</div>
+          <ol class="list-decimal list-inside space-y-1 text-slate-200">
+            <li>[단기 (1개월 내) — 무엇을, 누가]</li>
+            <li>[중기 (3개월 내) — 무엇을, 누가]</li>
+            <li>[장기 (6개월+) — 무엇을, 누가]</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────── 6. 첨부 / 참고자료 ───────── -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-2">
+        <span class="inline-block w-1 h-7 bg-slate-400 rounded"></span>
+        6. 첨부 자료
+      </h2>
+      <div class="bg-white rounded-xl border border-slate-200 p-6">
+        <ul class="space-y-2 text-sm text-slate-700">
+          <li>📎 [받은 명함 스캔본]</li>
+          <li>📎 [상대 회사 카탈로그 / 제안서]</li>
+          <li>📎 [현지 시장 가격 조사표]</li>
+          <li>📎 [영수증 / 비용 정산서]</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="mt-16 pt-6 border-t border-slate-200 text-xs text-slate-500 text-center">
+      본 보고서는 내부 공유용입니다 · 작성: [이름] · [YYYY.MM.DD]
+    </footer>
+
+  </main>
+
+</body>
+</html>
